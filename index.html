@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PHP Quiz</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #e8e8e8;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .quiz-container {
+        background: #fff;
+        padding: 30px;
+        width: 450px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    .option {
+        background: #f0f0f0;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .option:hover {
+        background: #dcdcdc;
+    }
+
+    .correct {
+        background: #4CAF50 !important;
+        color: white;
+    }
+
+    .wrong {
+        background: #E74C3C !important;
+        color: white;
+    }
+
+    #nextBtn {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2 id="question">Loading...</h2>
+    <div id="options"></div>
+    <button id="nextBtn">Next Question</button>
+</div>
+
+<script>
+// -------- QUIZ DATA ----------
+const quizData = [
+    {
+        question: "1. PHP stands for:",
+        options: ["Personal Home Page", "Private Hypertext Processor", "PHP: Hypertext Preprocessor", "Public Hosting Program"],
+        answer: "PHP: Hypertext Preprocessor"
+    },
+    {
+        question: "2. PHP files have the extension:",
+        options: [".html", ".php", ".py", ".js"],
+        answer: ".php"
+    },
+    {
+        question: "3. Which symbol is used to declare variables in PHP?",
+        options: ["@", "$", "#", "&"],
+        answer: "$"
+    },
+    {
+        question: "4. Which function is used to output text in PHP?",
+        options: ["print()", "echo()", "write()", "display()"],
+        answer: "echo()"
+    },
+    {
+        question: "5. Which of the following is NOT a PHP data type?",
+        options: ["String", "Integer", "Float", "Character"],
+        answer: "Character"
+    }
+];
+
+let index = 0;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+
+// ---------- LOAD QUIZ ----------
+function loadQuiz() {
+    questionEl.textContent = quizData[index].question;
+    optionsEl.innerHTML = "";
+
+    quizData[index].options.forEach(opt => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = opt;
+        div.onclick = () => selectOption(div, opt);
+        optionsEl.appendChild(div);
+    });
+}
+
+// ---------- OPTION SELECT ----------
+function selectOption(element, selected) {
+    const correct = quizData[index].answer;
+
+    document.querySelectorAll(".option").forEach(opt => {
+        opt.style.pointerEvents = "none"; 
+        if (opt.textContent === correct) opt.classList.add("correct");
+        if (opt.textContent === selected && selected !== correct)
+            opt.classList.add("wrong");
+    });
+
+    nextBtn.style.display = "block";
+}
+
+// ---------- NEXT QUESTION ----------
+nextBtn.onclick = () => {
+    index++;
+    if (index < quizData.length) {
+        loadQuiz();
+        nextBtn.style.display = "none";
+    } else {
+        questionEl.textContent = "🎉 You finished the PHP Quiz!";
+        optionsEl.innerHTML = "";
+        nextBtn.style.display = "none";
+    }
+};
+
+// Start quiz
+loadQuiz();
+</script>
+
+</body>
+</html>
